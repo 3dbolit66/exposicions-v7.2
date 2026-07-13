@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#8f4f3f">
+  <title>Prompt Master — Exposicions v7.2</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" class="logo">
+    <div>
+      <p class="eyebrow">PROMPT MASTER</p>
+      <h1>Exposicions v7.2</h1>
+      <p class="subtitle">Generador de prompts museístics amb presets, temporada i diversitat de vestuari.</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="randomBtn" class="btn dark">Aleatori intel·ligent</button>
+    <button id="resetBtn" class="btn ghost">Reinicia</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel form-panel">
+    <nav class="tabs">
+      <button data-tab="scene" class="active">Escena</button>
+      <button data-tab="main">Figura principal</button>
+      <button data-tab="visitors">Visitants</button>
+      <button data-tab="art">Obres</button>
+      <button data-tab="presets">Presets</button>
+    </nav>
+
+    <section id="scene" class="tab active">
+      <h2>Escena i context</h2>
+      <div class="grid">
+        <label>Tipus d’esdeveniment<select id="eventType"></select></label>
+        <label>Espai<select id="venue"></select></label>
+        <label>Paret<select id="wall"></select></label>
+        <label>Terra<select id="floor"></select></label>
+        <label>Il·luminació<select id="lighting"></select></label>
+        <label>Mobiliari<select id="furniture"></select></label>
+        <label>Temporada<select id="season"></select></label>
+        <label>Codi de vestimenta<select id="dressCode"></select></label>
+        <label>Composició<select id="groupComposition"></select></label>
+        <label>Franja d’edat<select id="ageRange"></select></label>
+        <label>Nombre de visitants<input id="visitorCount" type="number" min="1" max="12" value="4"></label>
+        <label>Format final<select id="format"></select></label>
+      </div>
+    </section>
+
+    <section id="main" class="tab">
+      <h2>Figura principal</h2>
+      <div class="grid">
+        <label>Tipologia<select id="mainGender"></select></label>
+        <label>Edat<input id="mainAge" type="number" min="12" max="95" value="42"></label>
+        <label>Activitat<select id="mainActivity"></select></label>
+        <label>Posició<select id="mainPosition"></select></label>
+        <label>Gest corporal<select id="mainGesture"></select></label>
+        <label>Mirada<select id="mainGaze"></select></label>
+        <label>Objecte a les mans<select id="mainObject"></select></label>
+        <label>Interacció<select id="mainInteraction"></select></label>
+      </div>
+      <div class="lock">
+        <strong>Bloqueig fix</strong>
+        <p>Sempre d’esquena a la càmera i vinculada visualment a l’obra. Només es desplaça al costat quan llegeix la cartela.</p>
+      </div>
+    </section>
+
+    <section id="visitors" class="tab">
+      <div class="section-head">
+        <h2>Visitants</h2>
+        <button id="regenVisitorsBtn" class="btn dark">Regenera fitxes</button>
+      </div>
+      <div class="checks">
+        <label><input id="forceDiversity" type="checkbox" checked> Siluetes diferents</label>
+        <label><input id="avoidRepeats" type="checkbox" checked> Evitar outfits repetits</label>
+        <label><input id="chromaticDiversity" type="checkbox" checked> Diversitat cromàtica</label>
+        <label><input id="fashionIcon" type="checkbox" checked> Personatge icona</label>
+      </div>
+      <div id="visitorCards" class="cards"></div>
+    </section>
+
+    <section id="art" class="tab">
+      <h2>Obres, museografia i càmera</h2>
+      <div class="grid">
+        <label>Nombre i mida<select id="artCount"></select></label>
+        <label>Tipus<select id="artType"></select></label>
+        <label>Estil<select id="artStyle"></select></label>
+        <label>Marc<select id="frame"></select></label>
+        <label>Paleta<select id="palette"></select></label>
+        <label>Museografia<select id="museumMount"></select></label>
+      </div>
+      <label class="full">Indicacions addicionals
+        <textarea id="additional" rows="4" placeholder="Ex.: carteles encara més petites, més zones buides..."></textarea>
+      </label>
+    </section>
+
+    <section id="presets" class="tab">
+      <h2>Gestor de presets</h2>
+      <div class="grid preset-grid">
+        <label>Nom del preset<input id="presetName" placeholder="Ex.: Vernissage d’hivern"></label>
+        <label>Presets desats<select id="presetSelect"></select></label>
+      </div>
+      <div class="preset-actions">
+        <button id="savePresetBtn" class="btn primary">Desa preset</button>
+        <button id="loadPresetBtn" class="btn dark">Carrega</button>
+        <button id="updatePresetBtn" class="btn ghost">Actualitza</button>
+        <button id="duplicatePresetBtn" class="btn ghost">Duplica</button>
+        <button id="renamePresetBtn" class="btn ghost">Canvia el nom</button>
+        <button id="deletePresetBtn" class="btn danger">Elimina</button>
+      </div>
+      <div class="preset-actions">
+        <button id="exportPresetsBtn" class="btn ghost">Exporta presets JSON</button>
+        <label class="file-btn">Importa presets JSON<input id="importPresetsInput" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="presetStatus" class="status"></p>
+    </section>
+
+    <div class="actions">
+      <button id="generateBtn" class="btn primary">Genera Prompt Master</button>
+    </div>
+  </section>
+
+  <section class="panel output-panel">
+    <div class="section-head">
+      <h2>Prompt generat</h2>
+      <div>
+        <button id="copyBtn" class="btn dark">Copia</button>
+        <button id="downloadBtn" class="btn primary">Descarrega TXT</button>
+      </div>
+    </div>
+    <textarea id="output" readonly></textarea>
+    <p id="status" class="status"></p>
+  </section>
+</main>
+
+<footer>Exposicions v7.2 · Aplicació estàtica preparada per GitHub Pages</footer>
+<script src="app.js"></script>
+</body>
+</html>

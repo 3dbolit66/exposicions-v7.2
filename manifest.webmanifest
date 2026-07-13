@@ -1,0 +1,16 @@
+{
+  "name": "Prompt Master — Exposicions v7.2",
+  "short_name": "Exposicions v7.2",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2ede7",
+  "theme_color": "#8f4f3f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
